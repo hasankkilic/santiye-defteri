@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Şantiye Defteri</title>
+  <meta name="description" content="İnşaat sahaları için dijital günlük defter — personel, ekipman, harcama ve ziyaretçi takibi." />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://api.open-meteo.com" />
+</head>
+<body>
+  <!-- Üst Bar -->
+  <header class="topbar">
+    <button id="menuToggle" class="icon-btn" aria-label="Menü">☰</button>
+    <div class="brand">
+      <span class="brand-logo">🏗️</span>
+      <span class="brand-name">Şantiye Defteri</span>
+    </div>
+    <div class="topbar-right">
+      <label class="project-select-wrap">
+        <span class="project-select-label">Şantiye:</span>
+        <select id="projectSelect" class="project-select"></select>
+      </label>
+    </div>
+  </header>
+
+  <div class="layout">
+    <!-- Yan Menü -->
+    <nav id="sidebar" class="sidebar">
+      <a class="nav-item" data-view="dashboard" href="#dashboard"><span class="nav-ico">📊</span> Özet</a>
+      <a class="nav-item" data-view="reports" href="#reports"><span class="nav-ico">📝</span> Günlük Kayıt</a>
+      <a class="nav-item" data-view="puantaj" href="#puantaj"><span class="nav-ico">⏱️</span> Puantaj</a>
+      <a class="nav-item" data-view="personnel" href="#personnel"><span class="nav-ico">👷</span> Personel</a>
+
+      <div class="nav-label">İmalat & Saha</div>
+      <a class="nav-item" data-view="imalat" href="#imalat"><span class="nav-ico">🏗️</span> İmalat</a>
+      <a class="nav-item" data-view="metraj" href="#metraj"><span class="nav-ico">📐</span> Metraj</a>
+      <a class="nav-item" data-view="defects" href="#defects"><span class="nav-ico">⚠️</span> Hatalı İmalat</a>
+      <a class="nav-item" data-view="concrete" href="#concrete"><span class="nav-ico">🚛</span> Beton Fişi</a>
+
+      <div class="nav-label">Lojistik & Maliyet</div>
+      <a class="nav-item" data-view="stock" href="#stock"><span class="nav-ico">📦</span> Malzeme Stoğu</a>
+      <a class="nav-item" data-view="waybills" href="#waybills"><span class="nav-ico">🧾</span> İrsaliyeler</a>
+      <a class="nav-item" data-view="equipment" href="#equipment"><span class="nav-ico">🚜</span> Ekipman</a>
+      <a class="nav-item" data-view="expenses" href="#expenses"><span class="nav-ico">💰</span> Harcamalar</a>
+      <a class="nav-item" data-view="visitors" href="#visitors"><span class="nav-ico">🚪</span> Ziyaretçiler</a>
+
+      <div class="nav-label">Yönetim</div>
+      <a class="nav-item" data-view="calendar" href="#calendar"><span class="nav-ico">📅</span> Takvim</a>
+      <a class="nav-item" data-view="projects" href="#projects"><span class="nav-ico">🏢</span> Şantiyeler</a>
+      <a class="nav-item" data-view="export" href="#export"><span class="nav-ico">📤</span> Raporlar / Aktar</a>
+      <a class="nav-item" data-view="settings" href="#settings"><span class="nav-ico">⚙️</span> Ayarlar</a>
+    </nav>
+    <div id="backdrop" class="backdrop"></div>
+
+    <!-- Ana İçerik -->
+    <main id="main" class="main"></main>
+  </div>
+
+  <!-- Modal -->
+  <div id="modal" class="modal-overlay" hidden>
+    <div class="modal" role="dialog" aria-modal="true">
+      <div class="modal-head">
+        <h3 id="modalTitle">Başlık</h3>
+        <button id="modalClose" class="icon-btn" aria-label="Kapat">✕</button>
+      </div>
+      <div id="modalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Bildirim -->
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
